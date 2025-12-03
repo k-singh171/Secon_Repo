@@ -17,6 +17,8 @@ public class gitPractice {
         System.out.println();
         System.out.println("Cultural Reward List:------>");
         StudentsFinance.StudentsReward();
+        System.out.println();
+        System.out.println("Studen-Finance meth--StudentsFeespaid()");
     }
 }
 class StudentManagement{

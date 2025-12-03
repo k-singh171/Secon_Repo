@@ -7,6 +7,9 @@ public class gitPractice {
         System.out.println();
         System.out.println("Toppers Students:-------->");
         StudentManagement.topperStudents();
+        System.out.println();
+        System.out.println("Cultural Participants List:-------->");
+        StudentManagement.cultActiveStudents();
     }
 }
 class StudentManagement{
@@ -44,5 +47,24 @@ class StudentManagement{
     public static void topperStudents(){
         classList.values().stream().filter(x -> x.marks > 80).map(StudentManagement::getName)
                 .forEach(System.out::println);
+    }
+
+    private static ArrayList<String> culturalList = new ArrayList<>();
+
+    public static void cultActiveStudents(){
+        culturalList.add("Ravi");
+        culturalList.add("Aastha");
+        culturalList.add("Pratiksha");
+        culturalList.add("Arav");
+        culturalList.add("Vinay");
+        culturalList.add("Abhimanyu");
+        culturalList.add("Ayushi");
+        culturalList.add("Ramakant");
+        culturalList.add("Dharmaveer");
+        culturalList.add("Arambh");
+        culturalList.add("Akshita");
+        for (String list: culturalList){
+            System.out.println(list);
+        }
     }
 }

@@ -1,4 +1,5 @@
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class gitPractice {
     public static void main(String[] args) {
@@ -10,6 +11,9 @@ public class gitPractice {
         System.out.println();
         System.out.println("Cultural Participants List:-------->");
         StudentManagement.cultActiveStudents();
+        System.out.println();
+        System.out.println("Cultural Activity Selection List:------->");
+        StudentManagement.cultSelectedStudents();
     }
 }
 class StudentManagement{
@@ -66,5 +70,9 @@ class StudentManagement{
         for (String list: culturalList){
             System.out.println(list);
         }
+    }
+    public static void cultSelectedStudents(){
+        culturalList.stream().filter(x -> x.startsWith("A")).collect(Collectors.toList())
+                .forEach(System.out::println);
     }
 }

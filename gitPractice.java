@@ -14,6 +14,9 @@ public class gitPractice {
         System.out.println();
         System.out.println("Cultural Activity Selection List:------->");
         StudentManagement.cultSelectedStudents();
+        System.out.println();
+        System.out.println("Cultural Reward List:------>");
+        StudentsFinance.StudentsReward();
     }
 }
 class StudentManagement{
@@ -53,7 +56,7 @@ class StudentManagement{
                 .forEach(System.out::println);
     }
 
-    private static ArrayList<String> culturalList = new ArrayList<>();
+    public static ArrayList<String> culturalList = new ArrayList<>();
 
     public static void cultActiveStudents(){
         culturalList.add("Ravi");
@@ -71,8 +74,25 @@ class StudentManagement{
             System.out.println(list);
         }
     }
+    public static List<String> getSelectedCulturalStudents() {
+        return culturalList.stream()
+                .filter(x -> x.startsWith("A"))
+                .collect(Collectors.toList());
+    }
     public static void cultSelectedStudents(){
         culturalList.stream().filter(x -> x.startsWith("A")).collect(Collectors.toList())
                 .forEach(System.out::println);
+    }
+}
+
+class StudentsFinance{
+    public static void StudentsReward(){
+        List<String> selected = StudentManagement.getSelectedCulturalStudents();
+        Map<String,Integer> rewardAmount = new HashMap<>();
+        Random r = new Random();
+        for (String name: selected){
+            rewardAmount.put(name, r.nextInt(1000) + 3000);
+        }
+        rewardAmount.forEach((k,v) -> System.out.println(k + " :- " + v));
     }
 }

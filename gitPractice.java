@@ -1,16 +1,22 @@
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+
 public class gitPractice {
     public static void main(String[] args) {
         System.out.println("Class Record:------->");
         StudentManagement.classStudents();
+        System.out.println();
+        System.out.println("Toppers Students:-------->");
+        StudentManagement.topperStudents();
     }
 }
 class StudentManagement{
     private String name;
     private Integer marks;
+
+    public String getName() { return name; }
+    public Integer getMarks() { return marks; }
+
+    private static   Map<String, StudentManagement> classList = new HashMap<>();
     StudentManagement(String name, Integer marks){
         this.name = name; this.marks = marks;
     }
@@ -21,7 +27,7 @@ class StudentManagement{
     }
 
     public static void classStudents(){
-        Map<String, StudentManagement> classList = new HashMap<>();
+
         classList.put("Akash", new StudentManagement("Akash", 47));
         classList.put("Varsha", new StudentManagement("Varsha", 77));
         classList.put("Pratham", new StudentManagement("Pratham", 85));
@@ -34,5 +40,9 @@ class StudentManagement{
         for (Map.Entry<String,StudentManagement> entry: entries){
             System.out.println(entry.getValue());
         }
+    }
+    public static void topperStudents(){
+        classList.values().stream().filter(x -> x.marks > 80).map(StudentManagement::getName)
+                .forEach(System.out::println);
     }
 }
